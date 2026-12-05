@@ -12,6 +12,51 @@
 
 三种模式可以同时安装，各自生成独立入口，互不覆盖。
 
+## 安装后的效果
+
+![Antigravity 中文界面语言菜单](docs/images/antigravity-hans-menu.png)
+
+> macOS 完整模式效果（截图已做隐私脱敏）：界面语言已切换为中文，并提供中文/英文快速切换、入口位置选择、汉化更新检查和退出汉化注入等操作。
+
+安装成功后不会替换官方 Antigravity，而是额外生成一个可以直接双击的启动入口：
+
+| 安装模式 | macOS 生成入口 | Windows 生成入口 | 启动后的效果 |
+|---|---|---|---|
+| `full` | `~/Applications/Antigravity 中文代理.app` | 桌面 `Antigravity 中文代理.cmd` | 中文界面、中文回答偏好、所有 Antigravity 子进程通过 Clash 联网 |
+| `proxy` | `~/Applications/Antigravity 代理.app` | 桌面 `Antigravity 代理.cmd` | 保持官方英文界面，仅让 Antigravity 进程通过 Clash 联网 |
+| `zh` | `~/Applications/Antigravity 中文.app` | 桌面 `Antigravity 中文.cmd` | 中文界面和中文回答偏好，网络连接方式保持不变 |
+
+使用默认的完整模式后，预期效果如下：
+
+1. Clash 保持普通代理模式，**TUN 可以关闭**。
+2. 双击“Antigravity 中文代理”。
+3. 启动器先检查 `127.0.0.1:7890` 是否可以连接；代理未启动时会直接提示，不会无代理启动。
+4. Antigravity 界面显示“新建对话、自动化、插件、设置”等中文文字。
+5. Antigravity 主界面及后台语言服务的 Google API 请求都经过 Clash。
+6. 官方 Antigravity 图标仍然保留，点击官方入口时仍是原始启动方式。
+
+### 生成的辅助文件
+
+macOS：
+
+```text
+~/Applications/Antigravity 中文代理.app
+~/Library/Application Support/Antigravity Zh Proxy/
+~/.local/bin/agy-zh                       # 安装汉化模式时生成
+~/.gemini/config/plugins/antigravity-zh-prompt/
+```
+
+Windows：
+
+```text
+桌面\Antigravity 中文代理.cmd
+%LOCALAPPDATA%\antigravity-zh-proxy\
+%LOCALAPPDATA%\antigravity-zh-launcher\  # 安装汉化模式时生成
+%USERPROFILE%\.gemini\config\plugins\antigravity-zh-prompt\
+```
+
+只安装 `proxy` 模式时，不会生成 `agy-zh`、中文 Prompt 插件或其他汉化文件。
+
 ## 使用前准备
 
 1. 安装官方 Google Antigravity。
